@@ -14,8 +14,7 @@ services:
       DISPLAY: ${DISPLAY}
       CUDA_PATH: /usr/local/cuda
       CUPY_NVCC_GENERATE_CODE: arch=compute_87,code=sm_87
-      ROS_DOMAIN_ID: 55
-    volumes: 
+    volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ~/.Xauthority:/root/.Xauthority
       - ../elevation_mapping_cupy/config:/home/ros/workspace/src/elevation_mapping_cupy/elevation_mapping_cupy/config:ro
@@ -28,12 +27,12 @@ services:
             bash -lc "
             source /home/ros/workspace/.map_env/bin/activate &&
             source /home/ros/workspace/install/setup.bash &&
-            export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
-            export ROS_DISCOVERY_SERVER="192.168.88.250:11812;192.168.88.250:11813;192.168.88.250:11814;192.168.88.250:11818"
-            export ROS_SUPER_CLIENT=TRUE
+            export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+            export ROS_DOMAIN_ID=100
+            export ZENOH_CONFIG_OVERRIDE='mode="client";connect/endpoints=["tcp/192.168.88.250:7447"]'
             ros2 daemon stop
             ros2 daemon start
-            ros2 launch elevation_mapping_cupy elevation_mapping.launch.py pointcloud_topic:="/front_down/depth/points"
+            ros2 launch elevation_mapping_cupy elevation_mapping.launch.py
             "
   
   rviz: 
