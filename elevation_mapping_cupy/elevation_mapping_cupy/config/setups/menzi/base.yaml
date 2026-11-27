@@ -18,21 +18,21 @@ elevation_mapping_node:
       front_down:
         topic_name: '/front_down/depth/points'
         data_type: pointcloud
-      front_up:
-        topic_name: '/front_up/depth/points'
-        data_type: pointcloud
-      hind_down:
-        topic_name: '/hind_down/depth/points'
-        data_type: pointcloud
-      hind_up:
-        topic_name: '/hind_up/depth/points'
-        data_type: pointcloud
-      left:
-        topic_name: '/left/depth/points'
-        data_type: pointcloud
-      right:
-        topic_name: '/right/depth/points'
-        data_type: pointcloud
+      # front_up:
+      #   topic_name: '/front_up/depth/points'
+      #   data_type: pointcloud
+      # hind_down:
+      #   topic_name: '/hind_down/depth/points'
+      #   data_type: pointcloud
+      # hind_up:
+      #   topic_name: '/hind_up/depth/points'
+      #   data_type: pointcloud
+      # left:
+      #   topic_name: '/left/depth/points'
+      #   data_type: pointcloud
+      # right:
+      #   topic_name: '/right/depth/points'
+      #   data_type: pointcloud
 
     publishers:
       elevation_map_raw:
